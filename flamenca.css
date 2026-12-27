@@ -1,0 +1,46 @@
+/* FLAMENCA: verde botella, volantes enormes y los trajes en fila, como en un desfile */
+.f-entrada{position:relative;height:calc(100svh - var(--cab));min-height:520px;overflow:hidden}
+.f-entrada img{width:100%;height:100%;object-fit:cover}
+.f-entrada::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,var(--fondo) 98%)}
+.f-entrada h1{position:absolute;z-index:1;left:0;right:0;bottom:-.07em;text-align:center;font-size:23.6vw;line-height:.9;letter-spacing:-.045em}
+
+.f-desfile{padding:clamp(70px,8vw,130px) 0 clamp(80px,9vw,150px)}
+.f-desfile .cab{display:flex;justify-content:space-between;align-items:end;gap:24px;padding:0 var(--m) clamp(28px,3vw,48px)}
+.f-desfile .cab p{font:400 clamp(24px,2.5vw,40px)/1.2 var(--serif);max-width:17em;text-wrap:balance}
+.f-flechas{display:flex;gap:26px;flex:none}.f-flechas button{min-height:44px}.f-flechas button:hover{text-decoration:underline;text-underline-offset:6px}
+.f-desfile .tira{gap:clamp(6px,.8vw,12px);padding:0 var(--m);scroll-padding-left:var(--m);cursor:grab}
+.f-desfile .tira img{height:min(76svh,820px);width:auto;max-width:none;user-select:none;-webkit-user-drag:none}
+.f-desfile .tira span{display:block;padding-top:14px}
+.f-desfile .tira button:hover span,.f-traje button:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.f-hilo{height:1px;margin:34px var(--m) 0;background:color-mix(in srgb,var(--tinta) 25%,transparent)}
+.f-hilo i{display:block;height:3px;margin-top:-1px;background:#c9a04a;width:20%;border-radius:2px;position:relative;top:-1px}
+
+/* Un traje, contado de cerca */
+.f-traje{display:grid;grid-template-columns:7fr 5fr;gap:clamp(6px,.8vw,12px);align-items:end}
+.f-traje .g{width:100%;height:min(112svh,74vw);object-fit:cover}
+.f-traje .l{display:grid;gap:clamp(30px,4vw,64px);padding-right:var(--m)}
+.f-traje .l img{width:min(100%,430px);height:auto}
+.f-traje .x{padding:clamp(30px,5vw,80px) 0 0 clamp(14px,3.4vw,56px)}
+.f-traje .l img{margin-left:clamp(14px,3.4vw,56px);max-width:calc(100% - clamp(14px,3.4vw,56px))}
+.f-traje h2{font-size:clamp(44px,6vw,100px);line-height:.98;letter-spacing:-.03em;margin-bottom:.3em}
+.f-traje .x p{max-width:24em;font-size:17px}.f-traje .x button{margin-top:22px;min-height:44px}
+.f-traje.r{grid-template-columns:5fr 7fr}.f-traje.r .g{order:2}.f-traje.r .l{padding:0 0 0 var(--m)}.f-traje.r .l .x{padding-left:0}.f-traje.r .l img{margin-left:0;max-width:100%}
+
+/* Telas y mantoncillos a sangre */
+.f-telas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,.8vw,12px);margin:clamp(90px,11vw,180px) 0}
+.f-telas img{width:100%;height:min(88svh,48vw);object-fit:cover}
+.f-manton{background:#c9a04a;color:#12261f;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(6px,.8vw,12px);padding:clamp(70px,8vw,130px) var(--m);margin-top:clamp(90px,11vw,180px)}
+.f-manton h2{grid-column:1/-1;font-size:clamp(50px,11.4vw,196px);line-height:.95;letter-spacing:-.04em;margin:0 0 .22em -.05em}
+.f-manton img{width:100%;height:auto;grid-column:span 5}.f-manton img:nth-of-type(2){grid-column:span 4;align-self:end}.f-manton img:nth-of-type(3){grid-column:span 3;align-self:end}
+.otros{padding:clamp(80px,9vw,150px) var(--m);display:flex;flex-wrap:wrap;gap:10px clamp(28px,4.4vw,76px);font:400 clamp(30px,4.2vw,70px)/1.2 var(--serif);letter-spacing:-.02em}
+.otros a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.14em}
+
+@media(max-width:800px){
+  .f-entrada{height:78svh}
+  .f-desfile .cab{flex-direction:column;align-items:start}.f-flechas{display:none}
+  .f-desfile .tira{scroll-snap-type:x proximity}.f-desfile .tira button{scroll-snap-align:center}.f-desfile .tira img{height:108vw}
+  .f-traje,.f-traje.r{grid-template-columns:1fr}.f-traje.r .g{order:0}.f-traje .g{height:auto}
+  .f-traje .l,.f-traje.r .l{padding:0 var(--m)}.f-traje .x{padding:14px 0 0}.f-traje .l img,.f-traje.r .l img{margin-left:auto;max-width:68%}
+  .f-telas{grid-template-columns:1fr 1fr}.f-telas img{height:74vw}.f-telas img:first-child{grid-column:1/-1;height:96vw}
+  .f-manton img,.f-manton img:nth-of-type(2),.f-manton img:nth-of-type(3){grid-column:span 6}.f-manton img:first-of-type{grid-column:1/-1}
+}

@@ -1,0 +1,71 @@
+/* LA MARCA: lo que no cambia de un mundo a otro (nombre, letra, cabecera, menú, ficha y cita).
+   Cada mundo solo cambia sus colores y su forma de enseñar las fotos. */
+@font-face{font-family:"Bodoni Moda";src:url(letras/bodoni-moda.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(letras/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:light;--m:clamp(20px,3.4vw,56px);--cab:72px;--clavel:#a3121c;--serif:"Bodoni Moda",Didot,Georgia,serif}
+/* Ambientes */
+body{--fondo:#e9e5dc;--tinta:#12342a}
+[data-mundo=flamenca]:not([data-tono]),[data-tono=flamenca]{--fondo:#12342a;--tinta:#f4efe4}
+[data-mundo=invitada]:not([data-tono]),[data-tono=invitada]{--fondo:#fff;--tinta:#1a1a19}
+[data-mundo=bebe]:not([data-tono]),[data-tono=bebe]{--fondo:#f4ecdf;--tinta:#4a3d33}
+[data-mundo=complementos]:not([data-tono]),[data-tono=complementos]{--fondo:#dcc8c2;--tinta:#33121c}
+[data-mundo=novia]:not([data-tono]),[data-tono=novia]{--fondo:#161615;--tinta:#f1f0ee}
+
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;transition:background-color .7s;background:var(--fondo);color:var(--tinta);font:15px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+body:has(dialog[open]){overflow:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+p,h1,h2,h3{margin:0;font-weight:400}
+h1,h2,h3,.nombre{font-family:var(--serif)}
+:focus-visible{outline:1px solid currentColor;outline-offset:5px}
+.tira{display:flex;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+.tira>*{flex:none}
+.tira.arrastra{cursor:grabbing;scroll-behavior:auto}.tira.arrastra *{pointer-events:none}
+
+header{position:sticky;top:0;z-index:5;height:var(--cab);padding:0 var(--m);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:var(--fondo);transition:background-color .7s,color .7s}
+header button,header .cita{min-height:44px;display:flex;align-items:center;justify-self:start}
+header .cita{justify-self:end;white-space:nowrap}
+header .nombre{font-size:27px;line-height:1;white-space:nowrap;padding:8px 0}
+[data-mundo=casa] header .nombre{visibility:hidden}
+header button:hover,header .cita:hover,.cierre a:hover,#f-mandos button:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+
+.cierre{background:var(--clavel);color:#fbf3e8;padding:clamp(90px,12vw,190px) var(--m) 34px}
+.cierre h2{font-size:clamp(48px,8.6vw,146px);line-height:1;letter-spacing:-.03em;margin-left:-.04em}
+.cierre div{display:flex;justify-content:space-between;align-items:baseline;margin-top:clamp(80px,12vw,190px)}
+.cierre .nombre{font-size:27px}.cierre a{padding:10px 0}
+
+dialog{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none}
+#menu{background:#12342a;color:#f4efe4;padding:0 var(--m)}
+#menu[open]{display:grid;grid-template-rows:var(--cab) 1fr}
+#cerrar{justify-self:start;min-height:44px;align-self:center}
+#menu nav{align-self:center;display:grid;justify-items:start;padding-bottom:var(--cab);font:400 clamp(42px,min(8vw,11.5vh),104px)/1.18 var(--serif);letter-spacing:-.025em}
+#menu a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.14em}
+#menu small{font:15px/1 "Instrument Sans",sans-serif;letter-spacing:0;margin-left:.9em;vertical-align:.5em}
+#menu nav>span{opacity:.55}
+
+#ficha{background:var(--fondo);color:var(--tinta)}
+#ficha[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+#f-tira{gap:clamp(4px,.6vw,10px)}
+#f-tira img{height:100%;width:auto;max-width:none}
+#f-barra{display:flex;justify-content:space-between;align-items:center;gap:12px 30px;padding:18px var(--m);min-height:100px}
+h3{font-size:clamp(27px,2.5vw,38px);line-height:1.15;letter-spacing:-.01em}
+#f-mandos{display:flex;gap:clamp(20px,2.4vw,38px)}#f-mandos button{min-height:44px}
+
+/* Mundos aún en boceto: Invitada, Bebé y Complementos */
+.boceto{padding:clamp(40px,6vw,96px) var(--m) clamp(90px,11vw,180px)}
+.boceto h1{font-size:clamp(56px,13vw,220px);line-height:.95;letter-spacing:-.035em;margin:0 0 .28em -.05em}
+.boceto div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(30px,4vw,64px) clamp(8px,1.2vw,20px)}
+.boceto .ap{grid-template-columns:repeat(2,minmax(0,1fr))}
+.boceto img{width:100%;height:auto}.boceto span{display:block;padding-top:12px}
+
+::view-transition-old(root),::view-transition-new(root){animation-duration:.6s}
+@media(max-width:800px){
+  :root{--cab:62px}header .nombre{font-size:23px}
+  #f-tira{scroll-snap-type:x mandatory;align-items:center}#f-tira img{height:auto;width:92vw;scroll-snap-align:center}
+  #f-barra{flex-direction:column;align-items:stretch;padding-bottom:10px}#f-mandos{justify-content:space-between}
+  .boceto div{grid-template-columns:1fr 1fr}.boceto .ap{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::view-transition-old(root),::view-transition-new(root){animation:none!important;transition:none!important}}
