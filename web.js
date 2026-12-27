@@ -19,7 +19,7 @@
   const escena = (n, sizes, extra = LUEGO) => etiqueta(`escenas/${n}-1000.webp`, `escenas/${n}-2200.webp`, 1000, 2200, 2200, 1500, sizes, '', extra);
 
   // ---- Flechas en los extremos de una tira ----
-  const flecha = (d, n) => `<button class="flecha" data-pasa="${d}" aria-label="${n}"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="${d < 0 ? 'M15 4l-8 8 8 8' : 'M9 4l8 8-8 8'}"/></svg></button>`;
+  const flecha = (d, n) => `<button type="button" class="flecha" data-pasa="${d}" aria-label="${n}"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="${d < 0 ? 'M15 4l-8 8 8 8' : 'M9 4l8 8-8 8'}"/></svg></button>`;
   const flechas = flecha(-1, 'Ver las anteriores') + flecha(1, 'Ver las siguientes');
   const activaFlechas = caja => {
     const tira = $('.tira', caja), [a, b] = $$('.flecha', caja);
@@ -79,14 +79,14 @@
     const deCerca = (f, clase = '') => { const i = indice(f), p = m.piezas[i];
       return `
       <section class="cerca ${clase}">${fotoPieza(p, '(max-width:800px) 100vw, 58vw', p.nombre).replace('<img', '<img class="grande"')}
-        <div class="lado"><div><h2>${p.nombre}</h2><p>${p.texto}.</p><button class="enlace" data-pieza="${i}">Ver las fotos</button></div>${fotoDetalle(p, 0, '(max-width:800px) 65vw, 430px')}</div>
+        <div class="lado"><div><h2>${p.nombre}</h2><p>${p.texto}.</p><button type="button" class="enlace" data-pieza="${i}">Ver las fotos</button></div>${fotoDetalle(p, 0, '(max-width:800px) 65vw, 430px')}</div>
       </section>`; };
     const ajuste = { flamenca: 23.4, invitada: 27.4, bebe: 38, complementos: 15.6 }[m.id];
     return `
     <section class="entrada" style="--letra:${ajuste}">${escena(m.entrada, '(max-width:800px) 160vw, 100vw', 'fetchpriority="high"')}<h1 tabindex="-1">${m.nombre}</h1></section>
     <section class="piezas">
       <div class="piezas-cabecera"><p>${m.texto}</p></div>
-      <div class="con-flechas">${flechas}<div class="tira" tabindex="0" aria-label="Piezas de ${m.nombre}">${m.piezas.map((p, i) => `<button class="pieza" data-pieza="${i}">${fotoPieza(p, '(max-width:800px) 80vw, 45vw', '')}<span>${p.nombre}</span></button>`).join('')}</div></div>
+      <div class="con-flechas">${flechas}<div class="tira" tabindex="0" aria-label="Piezas de ${m.nombre}">${m.piezas.map((p, i) => `<button type="button" class="pieza" data-pieza="${i}">${fotoPieza(p, '(max-width:800px) 80vw, 45vw', '')}<span>${p.nombre}</span></button>`).join('')}</div></div>
       <div class="avance"><i></i></div>
     </section>
     ${deCerca(m.destacados[0])}
@@ -156,7 +156,7 @@
       if (!primera) $('#vista h1').focus({ preventScroll: true });
       primera = false;
     };
-    if (document.startViewTransition && !primera && !quieto.matches) document.startViewTransition(cambia); else cambia();
+    if (document.startViewTransition && !primera && !quieto.matches) document.startViewTransition(cambia).ready.catch(() => {}); /* si se cambia muy rápido, la anterior se corta sin más */ else cambia();
   };
 
   // ---- Arrastrar con el ratón ----
@@ -198,7 +198,8 @@
 
   // ---- Lupa: la foto a pantalla completa. Un toque acerca o aleja; se mueve arrastrando y admite rueda y pellizco ----
   const lupa = $('#lupa'), lienzo = $('#lupa-lienzo'), grande = $('#lupa img');
-  let z = 1, tx = 0, ty = 0, dedos = new Map(), recorrido = 0, previo = null;
+  const dedos = new Map();
+  let z = 1, tx = 0, ty = 0, recorrido = 0, previo = null;
   const tope = () => Math.max(2.4, Math.min(4, grande.naturalWidth / (grande.offsetWidth || 1) * 1.5));
   const coloca = () => {
     const mx = Math.max(0, (grande.offsetWidth * z - lienzo.clientWidth) / 2), my = Math.max(0, (grande.offsetHeight * z - lienzo.clientHeight) / 2);
@@ -216,11 +217,11 @@
     z = 1; tx = ty = 0; dedos.clear(); previo = null;
     const mayor = foto.srcset ? foto.srcset.split(',').pop().trim().split(' ')[0] : foto.src;
     grande.width = foto.getAttribute('width'); grande.height = foto.getAttribute('height');
-    grande.style.setProperty('--forma', foto.getAttribute('width') / foto.getAttribute('height'));
-    grande.src = mayor; grande.alt = foto.alt;
+    grande.style.setProperty('--forma', foto.naturalWidth / foto.naturalHeight || grande.width / grande.height); // la forma real, para que quepa entera
+    grande.src = mayor; grande.alt = foto.alt || 'La tela, de cerca';
     lupa.showModal(); coloca();
   };
-  const suave = () => { grande.classList.add('suave'); };
+  const suave = () => grande.classList.add('suave');
   lienzo.addEventListener('pointerdown', e => {
     if (e.button) return;
     lienzo.setPointerCapture(e.pointerId); dedos.set(e.pointerId, centro(e)); if (dedos.size === 1) recorrido = 0; else recorrido = 99; previo = null; grande.classList.remove('suave');

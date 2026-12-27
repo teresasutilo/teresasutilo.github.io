@@ -41,7 +41,7 @@ h1:focus{outline:none}
 
 /* ---------- Portada: todo cabe siempre en una pantalla ---------- */
 .casa{height:calc(100svh - var(--cabecera));min-height:260px;display:grid;grid-template-rows:minmax(0,1fr) auto}
-.casa-centro{container-type:size;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;justify-items:center;--ancho:min(75cqh,46cqw)}
+.casa-centro{container-type:size;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;justify-items:center}
 .casa h1{display:contents}
 .casa h1 span{font-size:min(9.4cqw,calc((100cqw - 75cqh)*.2));line-height:1;letter-spacing:-.035em}
 .casa h1 span:last-child{grid-column:3}
