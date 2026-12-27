@@ -79,7 +79,7 @@
     const indice = f => m.piezas.findIndex(p => p.foto === f);
     const deCerca = (f, clase = '') => { const i = indice(f), p = m.piezas[i], n = p.detalles.length + 1;
       return `
-      <section class="cerca ${clase}">${fotoPieza(p, '(max-width:800px) 100vw, 58vw', p.nombre).replace('<img', '<img class="grande"')}
+      <section class="cerca ${clase}${p.ancho > 800 ? ' apaisada' : ''}">${fotoPieza(p, '(max-width:800px) 100vw, 58vw', p.nombre).replace('<img', '<img class="grande"')}
         <div class="lado"><div><h2>${p.nombre}</h2><p>${p.texto}.</p><button type="button" class="ver" data-pieza="${i}">Ver las ${n} fotos</button></div><figure>${fotoDetalle(p, 0, '(max-width:800px) 65vw, 430px')}</figure></div>
       </section>`; };
     const ajuste = { flamenca: 23.4, invitada: 27.4, bebe: 38, complementos: 15.1 }[m.id];

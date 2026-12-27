@@ -103,6 +103,21 @@ h1:focus{outline:none}
 .cerca.vuelta{grid-template-columns:5fr 7fr;padding:0 0 0 var(--margen)}
 .cerca.vuelta .grande{order:2}
 
+/* En ordenador: las dos fotos enteras, a la misma altura, y todo cabe en una pantalla */
+@media(min-width:801px){
+  .cerca,.cerca.vuelta{--alto:min(calc(100svh - var(--cabecera) - 48px),41vw,860px);grid-template-columns:auto auto minmax(0,1fr);gap:clamp(16px,2vw,32px);align-items:center;padding:0 var(--margen)}
+  .cerca.vuelta{grid-template-columns:minmax(0,1fr) auto auto}
+  .cerca .grande,.cerca.vuelta .grande{width:auto;height:var(--alto);max-width:none;max-height:none;border:1px solid var(--tinta);padding:var(--marco)}
+  .cerca .lado{display:contents}
+  .cerca figure{order:1;width:auto}.cerca .lado>div{order:2;padding-left:2vw}
+  .cerca.vuelta .lado>div{order:0;padding:0}.cerca.vuelta .grande{order:2}
+  .cerca .lado img{width:auto;height:var(--alto);max-width:none}
+  /* fotos apaisadas: la segunda, debajo del texto */
+  .cerca.apaisada{grid-template-columns:auto minmax(0,1fr)}.cerca.apaisada.vuelta{grid-template-columns:minmax(0,1fr) auto}.cerca.apaisada.vuelta .lado{padding:0}
+  .cerca.apaisada .lado>div{order:0;padding:0}.cerca.apaisada .lado{padding-left:1vw;display:flex;flex-direction:column;justify-content:space-between;gap:24px;height:var(--alto)}
+  .cerca.apaisada figure{flex:1;min-height:0}.cerca.apaisada .lado img{height:100%}
+}
+
 .telas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.5vw,26px);margin:var(--aire) var(--margen)}
 .telas img{border:1px solid var(--tinta);padding:var(--marco);width:100%;height:min(88svh,46vw);object-fit:cover}
 
