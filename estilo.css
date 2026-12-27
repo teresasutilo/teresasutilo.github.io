@@ -29,7 +29,7 @@ h1:focus{outline:none}
 
 /* Logos de una sola tinta: el archivo da la forma y el texto, el color */
 .marca{display:block;background:currentColor;mask:var(--dibujo) center/contain no-repeat;-webkit-mask:var(--dibujo) center/contain no-repeat}
-.abanico{--dibujo:url(marca/abanico.svg);aspect-ratio:216.5/140.9}
+.abanico{--dibujo:url(marca/abanico.svg?v=13);aspect-ratio:217.75/142.13}
 
 /* Tira horizontal: con ratón se arrastra, con dedo y teclado va sola */
 .tira{display:flex;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab}
