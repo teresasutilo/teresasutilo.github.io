@@ -1,4 +1,4 @@
-<p align="center"><a href="https://teresasutilo.github.io"><picture><source media="(prefers-color-scheme: dark)" srcset="tarjeta-noche.svg"><img src="tarjeta.svg" width="800" alt="Teresa Sutilo · hecho a mano y a medida en Sevilla"></picture></a></p>
+<p align="center"><a href="https://teresasutilo.github.io"><picture><source media="(prefers-color-scheme: dark)" srcset="tarjeta/bordado-1-noche.svg"><img src="tarjeta/bordado-1.svg" width="19%" alt="Teresa Sutilo"></picture></a><a href="https://www.instagram.com/teresutilo"><picture><source media="(prefers-color-scheme: dark)" srcset="tarjeta/bordado-2-noche.svg"><img src="tarjeta/bordado-2.svg" width="7.6%" alt="Instagram"></picture></a><a href="https://teresasutilo.github.io"><picture><source media="(prefers-color-scheme: dark)" srcset="tarjeta/bordado-3-noche.svg"><img src="tarjeta/bordado-3.svg" width="68.4%" alt="Hecho a mano y a medida en Sevilla"></picture></a></p>
 
 <div align="center">
 
