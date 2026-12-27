@@ -6,7 +6,7 @@
 const CONTACTO = 'https://ig.me/m/teresutilo'; // abre un mensaje directo en Instagram
 const INSTAGRAM = 'https://www.instagram.com/teresutilo';
 
-const CASA = { fondo: '#e9e5dc', tinta: '#12342a', puerta: 'i-organza' };
+const CASA = { fondo: '#e9e5dc', tinta: '#a3121c', puerta: 'i-organza' };
 const HISTORIA = { id: 'historia', nombre: 'Su historia', fondo: '#a3121c', tinta: '#fbf2e8', tarjeta: ['#fbf2e8', '#a3121c', '#a3121c'] };
 const NOVIA = { id: 'novia', nombre: 'Novia', fondo: '#161615', tinta: '#f1f0ee', aviso: 'Próximamente' };
 
