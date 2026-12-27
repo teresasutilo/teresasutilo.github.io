@@ -10,7 +10,6 @@
   const etiqueta = (src, grande, w1, w2, w, h, sizes, alt, extra = '') =>
     `<img src="${src}" srcset="${src} ${w1}w, ${grande} ${w2}w" sizes="${sizes}" width="${w}" height="${h}" alt="${alt}" decoding="async" draggable="false" ${extra}>`;
   const LUEGO = 'loading="lazy"';
-  const marca = cual => `<i class="marca ${cual}" aria-hidden="true"></i>`; // los logos (carpeta marca/) toman el color del texto
   const fotoPieza = (p, sizes, alt, extra = LUEGO) =>
     etiqueta(`piezas/${p.foto}-800.webp`, `piezas/${p.foto}-1800.webp`, p.ancho, Math.round(p.ancho * 2.25), p.ancho, 800, sizes, alt, extra);
   const fotoDetalle = (p, i, sizes, extra = LUEGO) => {
@@ -83,11 +82,11 @@
       <section class="cerca ${clase}">${fotoPieza(p, '(max-width:800px) 100vw, 58vw', p.nombre).replace('<img', '<img class="grande"')}
         <div class="lado"><div><h2>${p.nombre}</h2><p>${p.texto}.</p><button type="button" class="ver" data-pieza="${i}">Ver las ${n} fotos</button></div><figure>${fotoDetalle(p, 0, '(max-width:800px) 65vw, 430px')}</figure></div>
       </section>`; };
-    const ajuste = { flamenca: 23.4, invitada: 27.4, bebe: 38, complementos: 15.6 }[m.id];
+    const ajuste = { flamenca: 23.4, invitada: 27.4, bebe: 38, complementos: 15.1 }[m.id];
     return `
-    <section class="entrada" style="--letra:${ajuste}">${escena(m.entrada, '(max-width:800px) 160vw, 100vw', 'fetchpriority="high"')}<h1 tabindex="-1">${m.nombre}</h1></section>
+    <section class="entrada" style="--letra:${ajuste};--foco:${m.foco || '50%'}">${escena(m.entrada, '(max-width:800px) 160vw, 100vw', 'fetchpriority="high"')}<h1 tabindex="-1">${m.nombre}</h1></section>
     <section class="piezas">
-      <div class="piezas-cabecera"><p>${m.texto}</p>${marca('abanico')}</div>
+      <div class="piezas-cabecera"><p>${m.texto}</p></div>
       <div class="con-flechas">${flechas}<div class="tira" tabindex="0" aria-label="Piezas de ${m.nombre}">${m.piezas.map((p, i) => `<button type="button" class="pieza" data-pieza="${i}">${fotoPieza(p, '(max-width:800px) 80vw, 45vw', '')}<span>${p.nombre}</span></button>`).join('')}</div></div>
       <div class="avance"><i></i></div>
     </section>
@@ -98,10 +97,11 @@
   };
 
   const historia = () => `
-    <section class="historia"><figure>${bordado('(max-width:800px) 84vw, 44vw', 'fetchpriority="high"')}<img class="lacre" src="marca/lacre.webp" width="640" height="640" alt="Sello de lacre con las iniciales TS"></figure>
+    <section class="historia"><figure>${bordado('(max-width:800px) 84vw, 44vw', 'fetchpriority="high"')}</figure>
       <div><h1 tabindex="-1">Las cosas bien hechas</h1>
         <p>Teresa Sutilo cose en Sevilla. Flamenca por pasión, hace a medida trajes de flamenca, vestidos de invitada, ropa de bebé y complementos. También arregla prendas.</p>
-        <p>Le encantan las flores. Las plantas que asoman en estas fotos son las de su patio, y las cuida ella.</p></div>
+        <p>Le encantan las flores. Las plantas que asoman en estas fotos son las de su patio, y las cuida ella.</p>
+        <img class="lacre" src="marca/lacre.webp" width="640" height="640" alt="Sello de lacre con las iniciales TS" ${LUEGO}></div>
     </section>${pie(HISTORIA)}`;
 
   // ---- Color del apartado ----
