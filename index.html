@@ -2,41 +2,38 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Teresa Sutilo, atelier de costura en Sevilla</title>
+<title>Teresa Sutilo, hecho a mano y a medida en Sevilla</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Trajes de flamenca, vestidos de invitada, ropa de bebé y complementos, hechos a mano y a medida en Sevilla.">
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="Atelier de costura en Sevilla: trajes de flamenca, vestidos de invitada, ropa de bebé y complementos, a medida.">
 <link rel="preload" href="letras/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="marca.css">
-<link rel="stylesheet" href="portada.css">
-<link rel="stylesheet" href="flamenca.css">
+<link rel="stylesheet" href="estilo.css">
 </head>
-<body data-mundo="casa">
+<body>
 
-<header>
-  <button id="abrir">Menú</button>
+<header class="cabecera">
+  <button id="abrir-menu">Menú</button>
   <a class="nombre" href="#">Teresa Sutilo</a>
-  <a class="cita" href="#cita" data-baja="cita">Solicitar cita</a>
+  <a class="contacto" data-contacto>Contacto</a>
 </header>
 
 <main id="vista"></main>
 
-<section class="cierre" id="cita">
-  <h2>Solicitar cita</h2>
-  <div><span class="nombre">Teresa Sutilo</span><a href="https://www.instagram.com/teresutilo" rel="noopener">Instagram</a></div>
-</section>
-
-<dialog id="menu" aria-label="Menú"><button id="cerrar">Cerrar</button><nav></nav></dialog>
-
-<dialog id="ficha" aria-labelledby="f-n">
-  <div class="tira" id="f-tira" tabindex="0" aria-label="Fotos de la pieza"></div>
-  <div id="f-barra"><div><h3 id="f-n"></h3><p id="f-d"></p></div>
-  <div id="f-mandos"><button id="f-a">Anterior</button><button id="f-s">Siguiente</button><button id="f-c">Cerrar</button></div></div>
+<dialog id="menu" aria-label="Menú">
+  <button id="cerrar-menu">Cerrar</button>
+  <nav id="menu-lista"></nav>
 </dialog>
 
-<script src="datos.js"></script>
-<script src="portada.js"></script>
-<script src="flamenca.js"></script>
-<script src="marca.js"></script>
+<dialog id="ficha" aria-labelledby="ficha-nombre">
+  <div class="tira" id="ficha-fotos" tabindex="0" aria-label="Fotos de la pieza"></div>
+  <div class="ficha-pie">
+    <div><h2 id="ficha-nombre"></h2><p id="ficha-texto"></p></div>
+    <div class="ficha-mandos"><button id="ficha-antes">Anterior</button><button id="ficha-despues">Siguiente</button><button id="ficha-cerrar">Cerrar</button></div>
+  </div>
+</dialog>
+
+<noscript>Activa JavaScript para ver la web, o visita <a href="https://www.instagram.com/teresutilo">Instagram</a>.</noscript>
+<script src="mundos.js"></script>
+<script src="web.js"></script>
 </body>
 </html>
