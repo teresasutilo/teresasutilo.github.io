@@ -1,4 +1,4 @@
-<p align="center"><a href="https://teresasutilo.github.io"><picture><source media="(prefers-color-scheme: dark)" srcset="tarjeta-noche.svg"><img src="tarjeta.svg" width="800" alt="Teresa Sutilo · atelier de costura en Sevilla"></picture></a></p>
+<p align="center"><a href="https://teresasutilo.github.io"><picture><source media="(prefers-color-scheme: dark)" srcset="tarjeta-noche.svg"><img src="tarjeta.svg" width="800" alt="Teresa Sutilo · hecho a mano y a medida en Sevilla"></picture></a></p>
 
 <div align="center">
 
