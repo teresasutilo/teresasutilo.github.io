@@ -10,7 +10,7 @@
   --hueco:clamp(6px,.8vw,12px);
   --aire:clamp(80px,9.5vw,160px);
   --cabecera:72px;
-  --marco:clamp(6px,.7vw,11px); /* grosor del marco de las fotos, del color del texto */
+  --marco:clamp(6px,.7vw,11px); /* aire entre la foto y su línea, que es del color del texto */
   --serif:"Bodoni Moda",Didot,Georgia,serif;
   transition:--fondo .6s,--tinta .6s;
 }
@@ -46,7 +46,7 @@ h1:focus{outline:none}
 .casa h1{display:contents}
 .casa h1 span{font-size:min(9.4cqw,calc((100cqw - 75cqh)*.2));line-height:1;letter-spacing:-.035em}
 .casa h1 span:last-child{grid-column:3}
-.marco{grid-column:2;grid-row:1;outline:var(--marco) solid var(--tinta);width:min(calc((100cqh - 2*var(--marco))*.75),46cqw);aspect-ratio:3/4;position:relative;overflow:hidden}
+.marco{grid-column:2;grid-row:1;outline:1px solid var(--tinta);outline-offset:var(--marco);width:min(calc((100cqh - 2*var(--marco) - 4px)*.75),46cqw);aspect-ratio:3/4;position:relative;overflow:hidden}
 .marco img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
 .marco img.visible{opacity:1}
 .puertas{display:flex;justify-content:space-between;align-items:center;gap:0 24px;padding:clamp(14px,2.6svh,30px) var(--margen) clamp(16px,3svh,34px);font:400 clamp(19px,2vw,31px)/1.1 var(--serif)}
@@ -58,7 +58,7 @@ h1:focus{outline:none}
   .casa h1{display:grid;grid-template-columns:auto;justify-self:stretch;padding:0 var(--margen) .12em;font-size:var(--letra);line-height:.86;letter-spacing:-.035em}
   .casa h1 span,.casa h1 span:last-child{font-size:inherit;line-height:inherit;grid-column:1}
   .casa h1 span:last-child{justify-self:end}
-  .marco{grid-column:1;grid-row:2;width:min(calc(100cqw - 2*var(--margen)),calc((100cqh - var(--letra)*1.95 - 14px - 2*var(--marco))*.75));margin-top:10px}
+  .marco{grid-column:1;grid-row:2;width:min(calc(100cqw - 2*var(--margen) - 2*var(--marco)),calc((100cqh - var(--letra)*1.95 - 18px - 2*var(--marco))*.75));margin-top:10px}
   .puertas{flex-wrap:wrap;justify-content:center;gap:0 clamp(20px,6vw,44px);font-size:clamp(21px,5.6vw,34px)}
   .puertas>*{padding:6px 0}
 }
@@ -79,8 +79,8 @@ h1:focus{outline:none}
 .flecha:hover,.flecha:focus-visible{opacity:.95}
 .flecha:disabled{opacity:0;pointer-events:none}
 .piezas .flecha{top:calc(50% - 47px)}
-.piezas .tira{gap:var(--hueco);padding:0 var(--margen);scroll-padding:0 var(--margen)}
-.piezas .tira img,.cerca img{border:var(--marco) solid var(--tinta)}
+.piezas .tira{gap:clamp(12px,1.5vw,26px);padding:0 var(--margen);scroll-padding:0 var(--margen)}
+.piezas .tira img,.cerca img{border:1px solid var(--tinta);padding:var(--marco)}
 .piezas .tira img{height:min(74svh,780px);width:auto;max-width:none}
 .pieza{cursor:pointer}
 .pieza span{display:block;padding-top:14px}
@@ -89,7 +89,7 @@ h1:focus{outline:none}
 
 .cerca{display:grid;grid-template-columns:7fr 5fr;gap:clamp(20px,4vw,72px);align-items:end;padding-right:var(--margen)}
 .cerca .grande{width:100%;height:auto;max-height:min(118svh,1300px);object-fit:cover}
-.cerca .grande{border-left:0}.cerca.vuelta .grande{border-left:var(--marco) solid var(--tinta);border-right:0}
+.cerca .grande{border-left:0;padding-left:0}.cerca.vuelta .grande{border-left:1px solid var(--tinta);border-right:0;padding:var(--marco) 0 var(--marco) var(--marco)}
 .cerca .lado{display:grid;gap:clamp(30px,4vw,60px)}
 .cerca h2{font-size:clamp(40px,5vw,84px);line-height:1;letter-spacing:-.03em;margin-bottom:.32em;text-wrap:balance}
 .cerca p{font-size:17px;max-width:24em}
@@ -158,7 +158,7 @@ dialog{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:no
   .piezas .tira,#ficha-fotos{scroll-snap-type:x proximity}.pieza{scroll-snap-align:center}
   .piezas .tira img{height:auto;width:80vw}
   .cerca,.cerca.vuelta{grid-template-columns:1fr;padding:0}.cerca.vuelta .grande{order:0}
-  .cerca .grande,.cerca.vuelta .grande{width:calc(100% - 2*var(--margen));margin:0 auto;border:var(--marco) solid var(--tinta)}
+  .cerca .grande,.cerca.vuelta .grande{width:calc(100% - 2*var(--margen));margin:0 auto;border:1px solid var(--tinta);padding:var(--marco)}
   .cerca .lado{padding:0 var(--margen)}.cerca .lado img{width:70%;margin-left:auto}
   .telas{grid-template-columns:1fr 1fr}.telas img{height:72vw}.telas img:first-child{grid-column:1/-1;height:92vw}
   .flecha{width:46px;height:46px}.con-flechas .flecha:first-child{left:6px}.con-flechas .flecha:nth-child(2){right:6px}
