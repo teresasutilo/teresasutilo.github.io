@@ -18,6 +18,7 @@
     return etiqueta(`${base}${menor}.webp`, `${base}${w}.webp`, menor, w, w, h, sizes, `${p.nombre}, de cerca`, extra);
   };
   const escena = (n, sizes, extra = LUEGO) => etiqueta(`escenas/${n}-1000.webp`, `escenas/${n}-2200.webp`, 1000, 2200, 2200, 1500, sizes, '', extra);
+  const tela = n => etiqueta(`escenas/${n}-700.webp`, `escenas/${n}-1400.webp`, 700, 1400, 1400, 2100, '(max-width:800px) 100vw, 33vw', '', LUEGO);
 
   // ---- Flechas en los extremos de una tira ----
   const flecha = (d, n) => `<button type="button" class="flecha" data-pasa="${d}" aria-label="${n}"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="${d < 0 ? 'M15 4l-8 8 8 8' : 'M9 4l8 8-8 8'}"/></svg></button>`;
@@ -80,28 +81,27 @@
     const deCerca = (f, clase = '') => { const i = indice(f), p = m.piezas[i], n = p.detalles.length + 1;
       return `
       <section class="cerca ${clase}">${fotoPieza(p, '(max-width:800px) 100vw, 58vw', p.nombre).replace('<img', '<img class="grande"')}
-        <div class="lado"><div>${clase ? '' : marca('abanico')}<h2>${p.nombre}</h2><p>${p.texto}.</p><button type="button" class="ver" data-pieza="${i}">Ver las ${n} fotos</button></div><figure>${fotoDetalle(p, 0, '(max-width:800px) 65vw, 430px')}${clase ? marca('sello') : ''}</figure></div>
+        <div class="lado"><div><h2>${p.nombre}</h2><p>${p.texto}.</p><button type="button" class="ver" data-pieza="${i}">Ver las ${n} fotos</button></div><figure>${fotoDetalle(p, 0, '(max-width:800px) 65vw, 430px')}</figure></div>
       </section>`; };
     const ajuste = { flamenca: 23.4, invitada: 27.4, bebe: 38, complementos: 15.6 }[m.id];
     return `
     <section class="entrada" style="--letra:${ajuste}">${escena(m.entrada, '(max-width:800px) 160vw, 100vw', 'fetchpriority="high"')}<h1 tabindex="-1">${m.nombre}</h1></section>
     <section class="piezas">
-      <div class="piezas-cabecera"><p>${m.texto}</p></div>
+      <div class="piezas-cabecera"><p>${m.texto}</p>${marca('abanico')}</div>
       <div class="con-flechas">${flechas}<div class="tira" tabindex="0" aria-label="Piezas de ${m.nombre}">${m.piezas.map((p, i) => `<button type="button" class="pieza" data-pieza="${i}">${fotoPieza(p, '(max-width:800px) 80vw, 45vw', '')}<span>${p.nombre}</span></button>`).join('')}</div></div>
       <div class="avance"><i></i></div>
     </section>
     ${deCerca(m.destacados[0])}
-    <section class="telas">${m.telas.map(t => escena(t, '(max-width:800px) 100vw, 50vw')).join('')}</section>
+    <section class="telas">${m.telas.map(tela).join('')}</section>
     ${deCerca(m.destacados[1], 'vuelta')}
     ${pie(m)}`;
   };
 
   const historia = () => `
-    <section class="historia"><figure>${bordado('(max-width:800px) 84vw, 44vw', 'fetchpriority="high"')}</figure>
+    <section class="historia"><figure>${bordado('(max-width:800px) 84vw, 44vw', 'fetchpriority="high"')}<img class="lacre" src="marca/lacre.webp" width="640" height="640" alt="Sello de lacre con las iniciales TS"></figure>
       <div><h1 tabindex="-1">Las cosas bien hechas</h1>
         <p>Teresa Sutilo cose en Sevilla. Flamenca por pasión, hace a medida trajes de flamenca, vestidos de invitada, ropa de bebé y complementos. También arregla prendas.</p>
-        <p>Le encantan las flores. Las plantas que asoman en estas fotos son las de su patio, y las cuida ella.</p>
-        <img class="lacre" src="marca/lacre.webp" width="640" height="640" alt="Sello de lacre con las iniciales TS" ${LUEGO}></div>
+        <p>Le encantan las flores. Las plantas que asoman en estas fotos son las de su patio, y las cuida ella.</p></div>
     </section>${pie(HISTORIA)}`;
 
   // ---- Color del apartado ----

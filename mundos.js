@@ -1,6 +1,6 @@
 // TODO EL CONTENIDO DE LA WEB. Para cambiar fotos, textos, colores u orden, basta con tocar este archivo.
 //   puerta: foto que sale en la portada    entrada: primer plano con el que se abre el apartado
-//   telas: tres primeros planos            destacados: dos piezas contadas de cerca
+//   telas: tres fotos de la misma familia de color (se recortan con escenas.py)   destacados: dos piezas contadas de cerca
 //   tarjeta: la tarjeta de lunares del pie, con los colores del apartado al revés (fondo, lunares y letra)
 //   piezas: foto principal, ancho de su versión de 800 de alto y medidas de sus fotos de detalle
 const CONTACTO = 'https://ig.me/m/teresutilo'; // abre un mensaje directo en Instagram
@@ -20,7 +20,7 @@ const MUNDOS = [
     puerta: "verde",
     entrada: "volantes",
     texto: "Trajes a medida, con el volante como protagonista.",
-    telas: ["turquesa", "rojo", "azul"],
+    telas: ["t-verde", "t-lunares", "t-manton"],
     destacados: ["negro", "marinero"],
     piezas: [
       { foto: "verde", nombre: "Verde", texto: "Volantes amplios y mantoncillo dorado de flores", ancho: 600, detalles: [[1400, 2100], [1400, 2100]] },
@@ -46,7 +46,7 @@ const MUNDOS = [
     puerta: "puerta-invitada",
     entrada: "botones",
     texto: "Vestidos y conjuntos hechos para una sola persona.",
-    telas: ["falda", "hombro", "drapeado"],
+    telas: ["t-rosa", "t-drapeado", "t-malva"],
     destacados: ["i-salvia", "i-morado"],
     piezas: [
       { foto: "i-tornasol", nombre: "Azul tornasol", texto: "Conjunto de dos piezas, abotonado a la espalda", ancho: 600, detalles: [[1400, 2100], [1400, 2100]] },
@@ -72,7 +72,7 @@ const MUNDOS = [
     puerta: "puerta-tul",
     entrada: "lazo",
     texto: "Ropa de recién nacido y de cuna.",
-    telas: ["tul", "lazos", "encaje"],
+    telas: ["t-puntilla", "t-tul", "t-guayabera"],
     destacados: ["b-faldon", "b-azul"],
     piezas: [
       { foto: "b-faldon", nombre: "Faldón blanco", texto: "Lazo y puntilla", ancho: 600, detalles: [[1400, 2100], [1400, 2100]] },
@@ -96,7 +96,7 @@ const MUNDOS = [
     puerta: "c-rosa",
     entrada: "terciopelo-rosa",
     texto: "Bolsos, tote bags y neceseres.",
-    telas: ["cadena", "mosaico", "terciopelo"],
+    telas: ["t-cuero-rosa", "t-ciruela", "t-gris"],
     destacados: ["c-flecos", "c-morado"],
     piezas: [
       { foto: "c-rosa", nombre: "Bolso saco rosa", texto: "Terciopelo y cadena dorada", ancho: 1200, detalles: [[2000, 1333]] },
