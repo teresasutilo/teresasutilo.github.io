@@ -101,7 +101,7 @@
       <div><h1 tabindex="-1">Las cosas bien hechas</h1>
         <p>Teresa Sutilo cose en Sevilla. Flamenca por pasión, hace a medida trajes de flamenca, vestidos de invitada, ropa de bebé y complementos. También arregla prendas.</p>
         <p>Le encantan las flores. Las plantas que asoman en estas fotos son las de su patio, y las cuida ella.</p>
-        <img class="lacre" src="marca/lacre.webp?v=13" width="640" height="640" alt="Sello de lacre con un maniquí y las iniciales TS" ${LUEGO}></div>
+        <img class="lacre" src="marca/lacre.webp?v=14" width="640" height="640" alt="Sello de lacre con un maniquí y las iniciales TS" ${LUEGO}></div>
     </section>${pie(HISTORIA)}`;
 
   // ---- Color del apartado ----
