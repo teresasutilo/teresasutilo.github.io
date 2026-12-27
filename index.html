@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex,nofollow">
 <link rel="preload" href="letras/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
 <!-- al cambiar algo, subir el número de ?v= para que nadie vea la versión guardada -->
-<link rel="stylesheet" href="estilo.css?v=2">
+<link rel="stylesheet" href="estilo.css?v=3">
 </head>
 <body>
 
@@ -26,15 +26,20 @@
 </dialog>
 
 <dialog id="ficha" aria-labelledby="ficha-nombre">
-  <div class="tira" id="ficha-fotos" tabindex="0" aria-label="Fotos de la pieza"></div>
+  <div class="con-flechas"><div class="tira" id="ficha-fotos" tabindex="0" aria-label="Fotos de la pieza"></div></div>
   <div class="ficha-pie">
     <div><h2 id="ficha-nombre"></h2><p id="ficha-texto"></p></div>
-    <div class="ficha-mandos"><button id="ficha-antes">Anterior</button><button id="ficha-despues">Siguiente</button><button id="ficha-cerrar">Cerrar</button></div>
+    <div class="ficha-mandos"><button id="ficha-ampliar">Ampliar</button><button id="ficha-antes">Pieza anterior</button><button id="ficha-despues">Pieza siguiente</button><button id="ficha-cerrar">Cerrar</button></div>
   </div>
 </dialog>
 
+<dialog id="lupa" aria-label="Foto ampliada">
+  <div id="lupa-lienzo"><img alt="" draggable="false"></div>
+  <div class="lupa-mandos"><button id="lupa-menos">Alejar</button><button id="lupa-mas">Acercar</button><button id="lupa-cerrar">Cerrar</button></div>
+</dialog>
+
 <noscript>Activa JavaScript para ver la web, o visita <a href="https://www.instagram.com/teresutilo">Instagram</a>.</noscript>
-<script src="mundos.js?v=2"></script>
-<script src="web.js?v=2"></script>
+<script src="mundos.js?v=3"></script>
+<script src="web.js?v=3"></script>
 </body>
 </html>

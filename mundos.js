@@ -1,12 +1,13 @@
 // TODO EL CONTENIDO DE LA WEB. Para cambiar fotos, textos, colores u orden, basta con tocar este archivo.
 //   puerta: foto que sale en la portada    entrada: primer plano con el que se abre el apartado
 //   telas: tres primeros planos            destacados: dos piezas contadas de cerca
+//   tarjeta: colores de la tarjeta de lunares del pie (fondo, lunares y letra)
 //   piezas: foto principal, ancho de su versión de 800 de alto y medidas de sus fotos de detalle
 const CONTACTO = 'https://ig.me/m/teresutilo'; // abre un mensaje directo en Instagram
 const INSTAGRAM = 'https://www.instagram.com/teresutilo';
 
 const CASA = { fondo: '#e9e5dc', tinta: '#12342a', puerta: 'i-organza' };
-const HISTORIA = { id: 'historia', nombre: 'Su historia', fondo: '#a3121c', tinta: '#fbf2e8' };
+const HISTORIA = { id: 'historia', nombre: 'Su historia', fondo: '#a3121c', tinta: '#fbf2e8', tarjeta: ['#fbf2e8', '#a3121c', '#a3121c'] };
 const NOVIA = { id: 'novia', nombre: 'Novia', fondo: '#161615', tinta: '#f1f0ee', aviso: 'Próximamente' };
 
 const MUNDOS = [
@@ -15,6 +16,7 @@ const MUNDOS = [
     nombre: "Flamenca",
     fondo: "#12342a",
     tinta: "#f4efe4",
+    tarjeta: ["#1f5a47", "#f4efe4", "#f4efe4"],
     puerta: "verde",
     entrada: "volantes",
     texto: "Trajes a medida, con el volante como protagonista.",
@@ -40,6 +42,7 @@ const MUNDOS = [
     nombre: "Invitada",
     fondo: "#16253d",
     tinta: "#f1ede6",
+    tarjeta: ["#2b4a7a", "#dfe7f2", "#f1ede6"],
     puerta: "puerta-invitada",
     entrada: "botones",
     texto: "Vestidos y conjuntos hechos para una sola persona.",
@@ -65,6 +68,7 @@ const MUNDOS = [
     nombre: "Bebé",
     fondo: "#f3ebdf",
     tinta: "#4a3b30",
+    tarjeta: ["#dcc4a6", "#fffaf2", "#4a3b30"],
     puerta: "puerta-tul",
     entrada: "lazo",
     texto: "Ropa de recién nacido y de cuna.",
@@ -88,6 +92,7 @@ const MUNDOS = [
     nombre: "Complementos",
     fondo: "#dcc8c2",
     tinta: "#33121c",
+    tarjeta: ["#33121c", "#dcc8c2", "#f6e9e4"],
     puerta: "c-rosa",
     entrada: "terciopelo-rosa",
     texto: "Bolsos, tote bags y neceseres.",

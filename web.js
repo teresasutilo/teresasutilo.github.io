@@ -18,12 +18,45 @@
   };
   const escena = (n, sizes, extra = LUEGO) => etiqueta(`escenas/${n}-1000.webp`, `escenas/${n}-2200.webp`, 1000, 2200, 2200, 1500, sizes, '', extra);
 
+  // ---- Flechas en los extremos de una tira ----
+  const flecha = (d, n) => `<button class="flecha" data-pasa="${d}" aria-label="${n}"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="${d < 0 ? 'M15 4l-8 8 8 8' : 'M9 4l8 8-8 8'}"/></svg></button>`;
+  const flechas = flecha(-1, 'Ver las anteriores') + flecha(1, 'Ver las siguientes');
+  const activaFlechas = caja => {
+    const tira = $('.tira', caja), [a, b] = $$('.flecha', caja);
+    const mide = () => { a.disabled = tira.scrollLeft < 8; b.disabled = tira.scrollLeft > tira.scrollWidth - tira.clientWidth - 8; };
+    tira.addEventListener('scroll', mide, { passive: true });
+    new ResizeObserver(mide).observe(tira);
+    [a, b].forEach(f => f.onclick = () => tira.scrollBy({ left: f.dataset.pasa * tira.clientWidth * .7, behavior: quieto.matches ? 'auto' : 'smooth' }));
+    return mide;
+  };
+
   // ---- Vistas ----
-  const pie = id => `
+  const IG = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.1" cy="6.9" r="1.1" fill="currentColor" stroke="none"/></svg>';
+  const pie = m => `
     <footer class="pie">
-      <nav aria-label="Otros apartados">${MUNDOS.filter(m => m.id !== id).map(m => `<a href="#${m.id}">${m.nombre}</a>`).join('')}</nav>
-      <div><a class="nombre" href="#">Teresa Sutilo</a>${id === 'historia' ? '' : '<a class="enlace" href="#historia">Su historia</a>'}<a class="enlace" href="${INSTAGRAM}" target="_blank" rel="noopener">Instagram</a><a class="enlace" data-contacto>Contacto</a></div>
+      <nav aria-label="Otros apartados">${[...MUNDOS, HISTORIA].filter(x => x !== m).map(x => `<a href="#${x.id}">${x.nombre}</a>`).join('')}</nav>
+      <div class="tarjeta" style="--t-fondo:${m.tarjeta[0]};--t-luna:${m.tarjeta[1]};--t-tinta:${m.tarjeta[2]}"><svg class="lunares" aria-hidden="true"><path/></svg>
+        <div><a class="nombre" href="#">Teresa Sutilo</a><p>Hecho a mano y a medida en Sevilla</p>
+          <div class="botones"><a class="boton" data-contacto>Contacto</a><a class="redondo" href="${INSTAGRAM}" target="_blank" rel="noopener" aria-label="Instagram">${IG}</a></div></div>
+        ${m === HISTORIA ? '' : bordado('(max-width:800px) 62vw, 30vw')}</div>
     </footer>`;
+  const bordado = (sizes, extra = LUEGO) => `<img class="bordado" src="fotos/bordado-500.webp" srcset="fotos/bordado-500.webp 500w, fotos/bordado-1160.webp 1160w" sizes="${sizes}" width="1160" height="783" alt="Bordado con un clavel y el nombre Teresa Sutilo" ${extra}>`;
+
+  // ---- Lunares del pie: crecen hacia el lado libre (derecha en ordenador, abajo en móvil) ----
+  const activaLunares = () => {
+    const svg = $('.lunares');
+    if (!svg) return;
+    new ResizeObserver(() => {
+      const w = svg.clientWidth, h = svg.clientHeight, alto = w < 800, P = alto ? 38 : Math.max(46, w / 27);
+      let d = '';
+      for (let f = -1; f * P * .86 < h + P; f++) for (let c = -1; c * P < w + P; c++) {
+        const x = c * P + (f % 2 ? P / 2 : 0), y = f * P * .86, q = alto ? (y / h - .47) / .42 : (x / w - .46) / .42;
+        const R = P * .285 * Math.min(1, Math.max(0, q)) ** .8;
+        if (R > .8) d += `M${(x - R).toFixed(1)} ${y.toFixed(1)}a${R.toFixed(1)} ${R.toFixed(1)} 0 1 0 ${(2 * R).toFixed(1)} 0a${R.toFixed(1)} ${R.toFixed(1)} 0 1 0 ${(-2 * R).toFixed(1)} 0`;
+      }
+      svg.firstElementChild.setAttribute('d', d);
+    }).observe(svg);
+  };
 
   const casa = () => {
     const puertas = [...MUNDOS, NOVIA];
@@ -52,22 +85,22 @@
     return `
     <section class="entrada" style="--letra:${ajuste}">${escena(m.entrada, '(max-width:800px) 160vw, 100vw', 'fetchpriority="high"')}<h1 tabindex="-1">${m.nombre}</h1></section>
     <section class="piezas">
-      <div class="piezas-cabecera"><p>${m.texto}</p><div class="flechas"><button data-pasa="-1">Anterior</button><button data-pasa="1">Siguiente</button></div></div>
-      <div class="tira" tabindex="0" aria-label="Piezas de ${m.nombre}">${m.piezas.map((p, i) => `<button class="pieza" data-pieza="${i}">${fotoPieza(p, '(max-width:800px) 80vw, 45vw', '')}<span>${p.nombre}</span></button>`).join('')}</div>
+      <div class="piezas-cabecera"><p>${m.texto}</p></div>
+      <div class="con-flechas">${flechas}<div class="tira" tabindex="0" aria-label="Piezas de ${m.nombre}">${m.piezas.map((p, i) => `<button class="pieza" data-pieza="${i}">${fotoPieza(p, '(max-width:800px) 80vw, 45vw', '')}<span>${p.nombre}</span></button>`).join('')}</div></div>
       <div class="avance"><i></i></div>
     </section>
     ${deCerca(m.destacados[0])}
     <section class="telas">${m.telas.map(t => escena(t, '(max-width:800px) 100vw, 50vw')).join('')}</section>
     ${deCerca(m.destacados[1], 'vuelta')}
-    ${pie(m.id)}`;
+    ${pie(m)}`;
   };
 
   const historia = () => `
-    <section class="historia"><img src="fotos/etiqueta-1160.webp" width="1160" height="1160" alt="Etiqueta bordada con un clavel y el nombre Teresa Sutilo">
+    <section class="historia"><figure>${bordado('(max-width:800px) 84vw, 44vw', 'fetchpriority="high"')}</figure>
       <div><h1 tabindex="-1">Las cosas bien hechas</h1>
         <p>Teresa Sutilo cose en Sevilla. Flamenca por pasión, hace a medida trajes de flamenca, vestidos de invitada, ropa de bebé y complementos. También arregla prendas.</p>
         <p>Le encantan las flores. Las plantas que asoman en estas fotos son las de su patio, y las cuida ella.</p></div>
-    </section>${pie('historia')}`;
+    </section>${pie(HISTORIA)}`;
 
   // ---- Color del apartado ----
   const pintaColor = ({ fondo, tinta }) => {
@@ -100,7 +133,7 @@
     };
     tira.addEventListener('scroll', mide, { passive: true });
     new ResizeObserver(mide).observe(tira);
-    $$('[data-pasa]').forEach(b => b.onclick = () => tira.scrollBy({ left: b.dataset.pasa * tira.clientWidth * .7, behavior: quieto.matches ? 'auto' : 'smooth' }));
+    activaFlechas($('.piezas .con-flechas'));
     arrastrable(tira);
   };
 
@@ -116,6 +149,7 @@
       $('#vista').innerHTML = actual ? apartado(actual) : enHistoria ? historia() : casa();
       $$('[data-contacto]').forEach(a => Object.assign(a, { href: CONTACTO, target: '_blank', rel: 'noopener' }));
       if (actual) activaApartado(); else if (enCasa) activaCasa();
+      activaLunares();
       document.title = (actual ? actual.nombre + ', ' : enHistoria ? 'Su historia, ' : '') + 'Teresa Sutilo' + (enCasa ? ', hecho a mano y a medida en Sevilla' : '');
       scrollTo(0, 0);
       if (!primera) $('#vista h1').focus({ preventScroll: true });
@@ -150,12 +184,74 @@
     $('#ficha-fotos').innerHTML = fotoPieza(p, '(max-width:800px) 92vw, 65vw', p.nombre, '') + p.detalles.map((_, k) => fotoDetalle(p, k, '(max-width:800px) 92vw, 55vw', '')).join('');
     $('#ficha-fotos').scrollLeft = 0;
     if (!ficha.open) ficha.showModal();
+    $$('#ficha-fotos img').forEach(f => f.complete || f.addEventListener('load', mideFicha));
+    mideFicha();
   };
   $('#vista').addEventListener('click', e => { const b = e.target.closest('[data-pieza]'); if (b) abre(+b.dataset.pieza); });
   $('#ficha-antes').onclick = () => abre(i - 1);
   $('#ficha-despues').onclick = () => abre(i + 1);
   $('#ficha-cerrar').onclick = () => ficha.close();
+  $('#ficha .con-flechas').insertAdjacentHTML('afterbegin', flechas);
+  const mideFicha = activaFlechas($('#ficha .con-flechas'));
   arrastrable($('#ficha-fotos'));
+
+  // ---- Lupa: la foto a pantalla completa. Un toque acerca o aleja; se mueve arrastrando y admite rueda y pellizco ----
+  const lupa = $('#lupa'), lienzo = $('#lupa-lienzo'), grande = $('#lupa img');
+  let z = 1, tx = 0, ty = 0, dedos = new Map(), recorrido = 0, previo = null;
+  const tope = () => Math.max(2.4, Math.min(4, grande.naturalWidth / (grande.offsetWidth || 1) * 1.5));
+  const coloca = () => {
+    const mx = Math.max(0, (grande.offsetWidth * z - lienzo.clientWidth) / 2), my = Math.max(0, (grande.offsetHeight * z - lienzo.clientHeight) / 2);
+    tx = Math.min(mx, Math.max(-mx, tx)); ty = Math.min(my, Math.max(-my, ty));
+    grande.style.transform = `translate(${tx}px,${ty}px) scale(${z})`;
+    lupa.classList.toggle('cerca-ya', z > 1.01);
+    $('#lupa-mas').disabled = z >= tope() - .01; $('#lupa-menos').disabled = z <= 1.01;
+  };
+  const acerca = (nuevo, x, y) => { // x, y: punto que no debe moverse, desde el centro
+    nuevo = Math.min(tope(), Math.max(1, nuevo));
+    tx = x - (x - tx) * nuevo / z; ty = y - (y - ty) * nuevo / z; z = nuevo; coloca();
+  };
+  const centro = e => { const c = lienzo.getBoundingClientRect(); return [e.clientX - c.left - c.width / 2, e.clientY - c.top - c.height / 2]; };
+  const amplia = foto => {
+    z = 1; tx = ty = 0; dedos.clear(); previo = null;
+    const mayor = foto.srcset ? foto.srcset.split(',').pop().trim().split(' ')[0] : foto.src;
+    grande.width = foto.getAttribute('width'); grande.height = foto.getAttribute('height');
+    grande.style.setProperty('--forma', foto.getAttribute('width') / foto.getAttribute('height'));
+    grande.src = mayor; grande.alt = foto.alt;
+    lupa.showModal(); coloca();
+  };
+  const suave = () => { grande.classList.add('suave'); };
+  lienzo.addEventListener('pointerdown', e => {
+    if (e.button) return;
+    lienzo.setPointerCapture(e.pointerId); dedos.set(e.pointerId, centro(e)); if (dedos.size === 1) recorrido = 0; else recorrido = 99; previo = null; grande.classList.remove('suave');
+  });
+  lienzo.addEventListener('pointermove', e => {
+    if (!dedos.has(e.pointerId)) return;
+    const antes = dedos.get(e.pointerId), ahora = centro(e); dedos.set(e.pointerId, ahora);
+    if (dedos.size === 1) { recorrido += Math.hypot(ahora[0] - antes[0], ahora[1] - antes[1]); if (z > 1) { tx += ahora[0] - antes[0]; ty += ahora[1] - antes[1]; coloca(); } return; }
+    const [p, q] = [...dedos.values()], l = Math.hypot(p[0] - q[0], p[1] - q[1]), c = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+    if (previo) { tx += c[0] - previo.c[0]; ty += c[1] - previo.c[1]; acerca(z * l / previo.l, ...c); }
+    previo = { l, c };
+  });
+  const levanta = e => {
+    if (!dedos.delete(e.pointerId)) return;
+    previo = null;
+    if (e.type === 'pointerup' && !dedos.size && recorrido < 8) { suave(); z > 1.01 ? acerca(1, 0, 0) : acerca(2.4, ...centro(e)); }
+  };
+  lienzo.addEventListener('pointerup', levanta); lienzo.addEventListener('pointercancel', levanta);
+  lienzo.addEventListener('wheel', e => { e.preventDefault(); grande.classList.remove('suave'); acerca(z * Math.exp(-e.deltaY * .0016), ...centro(e)); }, { passive: false });
+  lupa.addEventListener('keydown', e => {
+    const paso = { ArrowLeft: [90, 0], ArrowRight: [-90, 0], ArrowUp: [0, 90], ArrowDown: [0, -90] }[e.key];
+    if (paso) { tx += paso[0]; ty += paso[1]; suave(); coloca(); e.preventDefault(); }
+  });
+  $('#lupa-mas').onclick = () => { suave(); acerca(z * 1.5, 0, 0); };
+  $('#lupa-menos').onclick = () => { suave(); acerca(z / 1.5, 0, 0); };
+  $('#lupa-cerrar').onclick = () => lupa.close();
+  addEventListener('resize', () => lupa.open && coloca());
+  addEventListener('click', e => { const f = e.target.closest('#ficha-fotos img,.cerca img,.telas img'); if (f) amplia(f); });
+  $('#ficha-ampliar').onclick = () => { // la foto que más se ve en ese momento
+    const c = innerWidth / 2, dist = f => { const b = f.getBoundingClientRect(); return b.left > c ? b.left - c : b.right < c ? c - b.right : 0; };
+    amplia($$('#ficha-fotos img').reduce((a, b) => dist(b) < dist(a) ? b : a));
+  };
 
   // ---- Menú ----
   const menu = $('#menu');
@@ -164,6 +260,6 @@
   $('#cerrar-menu').onclick = () => menu.close();
   $('#menu-lista').addEventListener('click', e => e.target.closest('a') && menu.close());
 
-  addEventListener('hashchange', () => { ficha.close(); menu.close(); pinta(); });
+  addEventListener('hashchange', () => { lupa.close(); ficha.close(); menu.close(); pinta(); });
   pinta();
 }
