@@ -1,7 +1,7 @@
 // TODO EL CONTENIDO DE LA WEB. Para cambiar fotos, textos, colores u orden, basta con tocar este archivo.
 //   puerta: foto que sale en la portada    entrada: primer plano con el que se abre el apartado
 //   telas: tres primeros planos            destacados: dos piezas contadas de cerca
-//   tarjeta: colores de la tarjeta de lunares del pie (fondo, lunares y letra)
+//   tarjeta: la tarjeta de lunares del pie, con los colores del apartado al revés (fondo, lunares y letra)
 //   piezas: foto principal, ancho de su versión de 800 de alto y medidas de sus fotos de detalle
 const CONTACTO = 'https://ig.me/m/teresutilo'; // abre un mensaje directo en Instagram
 const INSTAGRAM = 'https://www.instagram.com/teresutilo';
@@ -16,7 +16,7 @@ const MUNDOS = [
     nombre: "Flamenca",
     fondo: "#12342a",
     tinta: "#f4efe4",
-    tarjeta: ["#1f5a47", "#f4efe4", "#f4efe4"],
+    tarjeta: ["#f4efe4", "#12342a", "#12342a"],
     puerta: "verde",
     entrada: "volantes",
     texto: "Trajes a medida, con el volante como protagonista.",
@@ -42,7 +42,7 @@ const MUNDOS = [
     nombre: "Invitada",
     fondo: "#16253d",
     tinta: "#f1ede6",
-    tarjeta: ["#2b4a7a", "#dfe7f2", "#f1ede6"],
+    tarjeta: ["#f1ede6", "#16253d", "#16253d"],
     puerta: "puerta-invitada",
     entrada: "botones",
     texto: "Vestidos y conjuntos hechos para una sola persona.",
@@ -68,7 +68,7 @@ const MUNDOS = [
     nombre: "Bebé",
     fondo: "#f3ebdf",
     tinta: "#4a3b30",
-    tarjeta: ["#dcc4a6", "#fffaf2", "#4a3b30"],
+    tarjeta: ["#4a3b30", "#f3ebdf", "#f3ebdf"],
     puerta: "puerta-tul",
     entrada: "lazo",
     texto: "Ropa de recién nacido y de cuna.",
