@@ -194,5 +194,24 @@ dialog{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:no
   #ficha-fotos{align-items:center}#ficha-fotos img{height:auto;width:92vw;scroll-snap-align:center}
   .ficha-pie{flex-direction:column;align-items:stretch;padding-bottom:10px}.ficha-mandos{justify-content:space-between;gap:12px}
 }
+/* Visor de piezas y lupa: fotos con marco y aire, botones de la casa y el abanico de fondo */
+#ficha,#lupa{isolation:isolate;overflow:hidden}
+#ficha::before,#lupa::before{content:"";position:absolute;z-index:-1;left:50%;top:46%;translate:-50% -50%;width:min(94vw,150dvh);aspect-ratio:202.30/119.21;background:var(--tinta);opacity:.09;mask:url(marca/abanico.svg?v=14) center/contain no-repeat;-webkit-mask:url(marca/abanico.svg?v=14) center/contain no-repeat}
+#ficha-fotos{gap:clamp(16px,2vw,32px);padding:clamp(20px,4.6dvh,44px) var(--margen) 0;scroll-padding:0 var(--margen)}
+#ficha-fotos img,#lupa img{border:1px solid var(--tinta);padding:var(--marco);background:var(--fondo)}
+#ficha-fotos img:first-child{margin-left:auto}#ficha-fotos img:last-child{margin-right:auto}
+.ficha-mandos{gap:10px}
+.ficha-mandos button,.lupa-mandos button{min-height:46px;padding:0 24px;border:1px solid;border-radius:23px;text-align:center;white-space:nowrap;transition:background .25s,color .25s}
+.ficha-mandos button:hover,.lupa-mandos button:hover:enabled,#ficha-cerrar,#lupa-cerrar{background:var(--tinta);color:var(--fondo);text-decoration:none}
+#ficha-cerrar,#lupa-cerrar{border-color:var(--tinta)}
+#ficha-cerrar:hover,#lupa-cerrar:hover:enabled{background:none;color:inherit}
+.lupa-mandos{height:88px;gap:10px;background:none}
+#lupa img{width:min(calc(100vw - 2*var(--margen)),calc((100dvh - 88px - clamp(20px,4.6dvh,44px) - 2*var(--marco) - 2px)*var(--forma) + 2*var(--marco) + 2px))}
+#lupa-lienzo{padding-top:clamp(20px,4.6dvh,44px)}.cerca-ya #lupa-lienzo{padding-top:0}
+@media(max-width:800px){
+  #ficha-fotos img{width:calc(100vw - 2*var(--margen))}
+  .ficha-mandos{display:grid;grid-template-columns:1fr 1fr}.ficha-pie{padding-bottom:20px}
+  .lupa-mandos button{padding:0 20px}
+}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}
 @media(prefers-reduced-motion:reduce){*,:root,::view-transition-old(root),::view-transition-new(root){animation:none!important;transition:none!important}}
