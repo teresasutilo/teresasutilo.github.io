@@ -112,6 +112,7 @@
   const activaCasa = () => {
     const fotos = $$('.marco img'), nombres = $$('[data-puerta]');
     const muestra = id => {
+      if (!document.body.classList.contains('en-casa')) return; // al salir, el nombre pulsado pierde el foco y no debe repintar
       pintaColor(id ? [...MUNDOS, NOVIA].find(m => m.id === id) : CASA);
       fotos.forEach(f => f.classList.toggle('visible', f.dataset.foto === (id || '')));
       nombres.forEach(n => n.classList.toggle('elegida', n.dataset.puerta === id));
